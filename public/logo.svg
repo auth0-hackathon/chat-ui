@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="vaultGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#eb5424"/>
+      <stop offset="100%" style="stop-color:#16214d"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <!-- Central vault shield - Token Vault -->
+  <path d="M100 32 L142 56 L142 98 Q142 132 100 168 Q58 132 58 98 L58 56 Z" 
+        fill="url(#vaultGrad)" filter="url(#shadow)"/>
+  <path d="M100 48 L128 64 L128 98 Q128 124 100 152 Q72 124 72 98 L72 64 Z" 
+        fill="rgba(255,255,255,0.12)"/>
+  <!-- Lock symbol -->
+  <rect x="88" y="78" width="24" height="20" rx="3" fill="#16214d"/>
+  <circle cx="100" cy="88" r="5" fill="#16214d"/>
+  <rect x="97" y="70" width="6" height="12" rx="2" fill="#16214d"/>
+  <!-- Connection lines to integration nodes -->
+  <g stroke="#eb5424" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.9">
+    <line x1="100" y1="72" x2="38" y2="52"/>
+    <line x1="100" y1="72" x2="162" y2="52"/>
+    <line x1="100" y1="128" x2="38" y2="148"/>
+    <line x1="100" y1="128" x2="162" y2="148"/>
+  </g>
+  <!-- Integration nodes (Google, Slack, Notion, +more) -->
+  <circle cx="38" cy="52" r="12" fill="white" stroke="#eb5424" stroke-width="2"/>
+  <circle cx="162" cy="52" r="12" fill="white" stroke="#eb5424" stroke-width="2"/>
+  <circle cx="38" cy="148" r="12" fill="white" stroke="#eb5424" stroke-width="2"/>
+  <circle cx="162" cy="148" r="12" fill="white" stroke="#eb5424" stroke-width="2"/>
+  <text x="38" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="#eb5424" font-family="system-ui,sans-serif">G</text>
+  <text x="162" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="#eb5424" font-family="system-ui,sans-serif">#</text>
+  <text x="38" y="153" text-anchor="middle" font-size="9" font-weight="700" fill="#eb5424" font-family="system-ui,sans-serif">N</text>
+  <text x="162" y="153" text-anchor="middle" font-size="9" font-weight="700" fill="#eb5424" font-family="system-ui,sans-serif">+</text>
+</svg>

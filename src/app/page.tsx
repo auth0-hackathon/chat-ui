@@ -1,65 +1,129 @@
+import { auth0 } from "@/lib/auth0";
 import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth0.getSession();
+  if (session?.user) {
+    redirect("/chat");
+  }
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="relative min-h-screen overflow-hidden bg-[#0a0a0f]">
+      {/* Ambient gradient orbs */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-violet-500/20 blur-[128px]" />
+        <div className="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-cyan-500/15 blur-[128px]" />
+        <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-500/10 blur-[96px]" />
+      </div>
+
+      {/* Grid pattern overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)`,
+          backgroundSize: "64px 64px",
+        }}
+      />
+
+      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-6 py-24 text-center">
+        {/* Logo */}
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/logo.svg"
+          alt="Token Vault Agent"
+          width={120}
+          height={120}
+          className="mb-8 h-24 w-24 sm:h-28 sm:w-28"
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        {/* Badge */}
+        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/5 px-4 py-1.5 text-sm text-violet-300">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-500" />
+          </span>
+          Enterprise-grade security
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Hero headline */}
+        <h1 className="max-w-4xl text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
+          <span className="bg-gradient-to-r from-white via-violet-200 to-cyan-200 bg-clip-text text-transparent">
+            Secure Chat
+          </span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg text-zinc-400 sm:text-xl">
+          Connect with your team in real-time. End-to-end encrypted, Auth0
+          powered, built for the modern workplace.
+        </p>
+
+        {/* CTA */}
+        <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
+          <Link
+            href="/auth/login"
+            className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-violet-500/25 transition-all duration-300 hover:scale-[1.02] hover:shadow-violet-500/40 active:scale-[0.98]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
+            <span className="relative z-10">Get started — Log in</span>
+            <svg
+              className="relative z-10 h-5 w-5 transition-transform group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+            <div className="absolute inset-0 bg-gradient-to-r from-violet-500 to-fuchsia-500 opacity-0 transition-opacity group-hover:opacity-100" />
+          </Link>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#stats"
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-600/50 bg-zinc-800/50 px-8 py-4 text-lg font-medium text-zinc-300 backdrop-blur transition-colors hover:border-zinc-500 hover:bg-zinc-700/50 hover:text-white"
           >
-            Documentation
+            Learn more
           </a>
         </div>
-      </main>
+
+        {/* Feature pills */}
+        <div className="mt-20 flex flex-wrap justify-center gap-3">
+          {[
+            "Zero-knowledge encryption",
+            "Auth0 identity",
+            "Real-time sync",
+            "Team workspaces",
+          ].map((feature) => (
+            <span
+              key={feature}
+              className="rounded-full border border-zinc-700/50 bg-zinc-900/50 px-4 py-2 text-sm text-zinc-400 backdrop-blur"
+            >
+              {feature}
+            </span>
+          ))}
+        </div>
+
+        {/* Social proof / stats */}
+        <div
+          id="stats"
+          className="mt-24 grid w-full max-w-3xl grid-cols-3 gap-8 border-t border-zinc-800 pt-16"
+        >
+          <div>
+            <p className="text-3xl font-bold text-white sm:text-4xl">99.9%</p>
+            <p className="mt-1 text-sm text-zinc-500">Uptime SLA</p>
+          </div>
+          <div>
+            <p className="text-3xl font-bold text-white sm:text-4xl">256-bit</p>
+            <p className="mt-1 text-sm text-zinc-500">Encryption</p>
+          </div>
+          <div>
+            <p className="text-3xl font-bold text-white sm:text-4xl">SOC 2</p>
+            <p className="mt-1 text-sm text-zinc-500">Compliant</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
